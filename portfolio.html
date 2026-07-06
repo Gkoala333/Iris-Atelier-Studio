@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio · Iris Atelier Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<!-- Tailwind CDN — used only for the contact modal below. Preflight (Tailwind's base CSS
+     reset) is disabled so it can never touch the page's own fonts, headings, or buttons —
+     only Tailwind's utility classes (bg-, text-, flex-, etc.) are used, inside the modal only. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { corePlugins: { preflight: false } };
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F7F4EF; --ivory: #EDEAE3; --charcoal: #1C1B19;
+    --muted: #6B6760; --gold: #B8956A; --gold-lt: #D4B896;
+    --blush: #E8D5C4; --white: #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--charcoal);
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px; background: rgba(247,244,239,0.9);
+    backdrop-filter: blur(14px); border-bottom: 1px solid rgba(184,149,106,0.12); }
+  .nav-logo { font-family: var(--serif); font-size: 20px; font-weight: 400;
+    letter-spacing: 0.06em; color: var(--charcoal); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .lang-toggle { font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--muted); background: transparent; border: 1px solid rgba(28,27,25,0.15);
+    padding: 8px 14px; border-radius: 2px; cursor: pointer; transition: all .2s; font-family: var(--sans); }
+  .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-cta { font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--white); background: var(--charcoal); padding: 10px 22px;
+    border-radius: 2px; text-decoration: none; text-transform: uppercase; transition: background .2s, transform .15s; }
+  .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+  header.pg-hero { padding: 150px 60px 60px; text-align: center; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  h1.pg-title { font-family: var(--serif); font-size: clamp(38px, 4.4vw, 60px);
+    font-weight: 300; line-height: 1.14; letter-spacing: -0.01em; }
+  h1.pg-title em { font-style: italic; color: var(--gold); }
+  .pg-intro { font-size: 16px; color: var(--muted); font-weight: 300; max-width: 560px;
+    margin: 20px auto 0; line-height: 1.75; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    padding: 0 60px 50px; }
+  .filter-btn { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); background: var(--white); border: 1px solid var(--ivory);
+    padding: 9px 18px; border-radius: 100px; cursor: pointer; font-family: var(--sans);
+    transition: all .2s; }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+
+  .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    padding: 0 60px 100px; max-width: 1400px; margin: 0 auto; }
+  .pf-card { background: var(--white); border-radius: 4px; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(28,27,25,0.05); transition: box-shadow .25s, transform .25s; }
+  .pf-card:hover { box-shadow: 0 14px 40px rgba(28,27,25,0.10); transform: translateY(-3px); }
+  .pf-img { width: 100%; height: 190px; object-fit: cover; display: block; filter: saturate(0.9); }
+  .pf-body { padding: 22px 24px 26px; }
+  .pf-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 10px; display: inline-block; }
+  .pf-title { font-family: var(--serif); font-size: 19px; font-weight: 400;
+    color: var(--charcoal); line-height: 1.3; margin-bottom: 8px; }
+  .pf-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+  .pf-card.hidden { display: none; }
+
+  /* ── FLAGSHIP LIVE PREVIEW (Yoga item only) ── */
+  .poster { position: relative; width: 100%; height: 190px; overflow: hidden; background: #EDEAE3; }
+  .poster iframe { position: absolute; top: 0; left: 0; border: 0; pointer-events: none; }
+
+  /* ── MAGAZINE / GLASSMORPHISM POSTER SYSTEM (13 items) ── */
+  .poster-magazine { position: relative; width: 100%; height: 190px; overflow: hidden; background: #E7E3D8; }
+  .poster-photo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .poster-glass { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 16px;
+    background: rgba(245,243,239,0.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #4A5D4E; }
+  .poster-glass.dark { background: rgba(10,10,10,0.58); color: #FFFFFF; }
+  .poster-glass.pink { background: rgba(253,242,248,0.82); color: #9D5C73; }
+  .poster-glass.cyan { background: rgba(224,247,250,0.84); color: #0E7C86; }
+  .poster-glass.brown { background: rgba(61,44,32,0.7); color: #F3E7DE; }
+  .poster-glass.navy { background: rgba(15,23,42,0.76); color: #E8E1D3; }
+  .poster-glass.sage { background: rgba(238,243,234,0.88); color: #4A5D4E; }
+  .poster-glass.wine { background: rgba(58,12,20,0.74); color: #F1DFC4; }
+  .poster-glass.morandi { background: rgba(224,213,206,0.86); color: #6B5B54; }
+  .poster-glass.sparse { padding: 24px; gap: 12px; }
+  .poster-glass.gold-border { border-left: 4px solid #C9A227; align-items: flex-start; text-align: left; padding-left: 18px; }
+  .poster-glass.gold-frame { box-shadow: inset 0 0 0 1px rgba(212,184,150,0.45); }
+  .poster-headline { font-family: 'Playfair Display', 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .poster-glass-chip { font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; background: rgba(255,255,255,0.35); }
+
+  /* Solid-color cards for the 5 items whose real site brief uses no photography at all
+     (matches the previous round's live site previews exactly) */
+  .poster-solid { position: relative; width: 100%; height: 190px; overflow: hidden; display: flex;
+    flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 16px 20px; }
+  .poster-solid .poster-glass-chip { background: rgba(0,0,0,0.06); }
+  .poster-solid.solid-dark .poster-glass-chip { background: rgba(255,255,255,0.12); }
+  .poster-solid.solid-dark { background: #0A0A0A; color: #B6FF3C; }
+  .poster-solid.solid-navy { background: #F0ECE3; color: #1B2A4A; }
+  .poster-solid.solid-sage { background: #EDE9E0; color: #4A5D4E; }
+  .poster-solid.solid-cyan { background: #EAF6FA; color: #0F3A47; }
+  .poster-solid.solid-sky { background: #EAF6FC; color: #0F3A56; }
+
+
+  #cta { background: linear-gradient(135deg, var(--charcoal) 0%, #2C2B28 100%);
+    text-align: center; padding: 110px 60px; position: relative; overflow: hidden; }
+  #cta::before { content: ''; position: absolute; top: -50%; left: -20%; width: 60%; height: 200%;
+    background: radial-gradient(ellipse, rgba(184,149,106,0.14) 0%, transparent 65%); pointer-events: none; }
+  .cta-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  #cta .section-label { color: var(--gold-lt); }
+  #cta h2 { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 48px); font-weight: 300; color: var(--white); margin-bottom: 16px; line-height: 1.15; }
+  #cta h2 em { font-style: italic; color: var(--gold); }
+  #cta .pg-intro { color: rgba(255,255,255,0.5); margin: 0 auto 44px; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-primary { font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--charcoal); background: var(--gold);
+    padding: 18px 40px; border-radius: 2px; text-decoration: none;
+    transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 4px 24px rgba(184,149,106,0.35); }
+  .btn-cta-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+  .btn-cta-secondary { font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(255,255,255,0.75); background: transparent;
+    border: 1px solid rgba(255,255,255,0.2); padding: 18px 40px; border-radius: 2px;
+    text-decoration: none; cursor: pointer; font-family: var(--sans);
+    transition: border-color .2s, color .2s, transform .15s; }
+  .btn-cta-secondary:hover { border-color: var(--gold-lt); color: var(--gold-lt); transform: translateY(-2px); }
+  .cta-contact { margin-top: 26px; font-size: 13px; color: var(--gold-lt); letter-spacing: 0.04em;
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .cta-contact-sep { color: rgba(255,255,255,0.2); }
+
+  footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .footer-logo { font-family: var(--serif); font-size: 18px; font-weight: 300;
+    color: rgba(255,255,255,0.5); letter-spacing: 0.06em; }
+  .footer-logo span { color: var(--gold); }
+  .footer-info { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 0.06em; }
+  .footer-contact { font-size: 12px; color: rgba(184,149,106,0.7); letter-spacing: 0.04em; }
+  .footer-lang { display: flex; gap: 8px; align-items: center; }
+  .footer-lang button { font-size: 12px; color: rgba(255,255,255,0.3); background: transparent;
+    border: none; cursor: pointer; letter-spacing: 0.08em; font-family: var(--sans);
+    padding: 4px 8px; border-radius: 2px; transition: color .2s, background .2s; }
+  .footer-lang button:hover, .footer-lang button.active { color: var(--gold); background: rgba(184,149,106,0.1); }
+  .footer-lang .sep { color: rgba(255,255,255,0.15); font-size: 11px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .nav-links { display: none; }
+    header.pg-hero { padding: 120px 28px 40px; }
+    .filter-bar { padding: 0 20px 36px; }
+    .pf-grid { grid-template-columns: 1fr; padding: 0 28px 70px; gap: 22px; }
+    #cta { padding: 80px 28px; }
+    footer { flex-direction: column; text-align: center; padding: 32px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="iris-atelier-studio.html" class="nav-logo">Iris <span>Atelier</span> Studio</a>
+  <ul class="nav-links">
+    <li><a href="iris-atelier-studio.html#who" data-i18n="nav.about">About</a></li>
+    <li><a href="iris-atelier-studio.html#what" data-i18n="nav.services">Services</a></li>
+    <li><a href="iris-atelier-studio.html#packages" data-i18n="nav.packages">Packages</a></li>
+    <li><a href="portfolio.html" data-i18n="nav.portfolio" style="color:var(--gold);">Portfolio</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">中文</button>
+    <a href="https://calendar.app.google/xQuQDvqRcc8UnMyc8" target="_blank" class="nav-cta" data-i18n="nav.cta">Book a Call</a>
+  </div>
+</nav>
+
+<header class="pg-hero">
+  <div class="section-label" data-i18n="pg.label">Portfolio</div>
+  <h1 class="pg-title" data-i18n-html="pg.title">14 kinds of work,<br /><em>one flexible studio</em></h1>
+  <p class="pg-intro" data-i18n="pg.intro">A showcase of the different project types I take on — from full websites to quick weekly support. These are illustrative samples only.</p>
+</header>
+
+<div class="filter-bar" id="filterBar"></div>
+<div class="pf-grid" id="pfGrid"></div>
+
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-label" data-i18n="cta.label">Let's Build</div>
+    <h2 data-i18n-html="cta.h2">Ready to build<br /><em>something useful?</em></h2>
+    <p class="pg-intro" data-i18n="cta.intro">Let's talk about your website, app, or automation needs and see if I'm the right fit.</p>
+    <div class="cta-actions">
+      <a href="https://calendar.app.google/xQuQDvqRcc8UnMyc8" target="_blank" class="btn-cta-primary" data-i18n="cta.btn1">Book a free 15-min call</a>
+      <button type="button" class="btn-cta-secondary" onclick="openContactModal()" data-i18n="cta.btn2">Send a message</button>
+    </div>
+    <div class="cta-contact">
+      <span data-i18n="contact.wechat">WeChat: Grace_45678</span>
+      <span class="cta-contact-sep">·</span>
+      <span data-i18n="contact.phone">Phone: 510-565-8457</span>
+      <span class="cta-contact-sep">·</span>
+      <span>jadegao333@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Iris <span>Atelier</span> Studio</div>
+  <div class="footer-info">
+    <div class="footer-copy" data-i18n="footer.copy">© 2026 Iris Atelier Studio · New York</div>
+    <div class="footer-contact" data-i18n="footer.contact">WeChat: Grace_45678 · Phone: 510-565-8457 · jadegao333@gmail.com</div>
+  </div>
+  <div class="footer-lang">
+    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
+    <span class="sep">·</span>
+    <button onclick="setLang('zh')" id="btn-zh">中文</button>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     CONTACT MODAL (Formspree) — Tailwind CSS
+══════════════════════════════════════════ -->
+<div id="contactModalOverlay" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/50 p-4" onclick="handleContactBackdropClick(event)">
+  <div class="w-full max-w-md rounded-lg border border-[#B8956A]/25 bg-[#1C1B19] p-8 shadow-2xl relative sm:p-10">
+    <button type="button" onclick="closeContactModal()" aria-label="Close" class="absolute right-4 top-4 text-2xl leading-none text-white/40 transition hover:text-[#D4B896]">&times;</button>
+    <div class="mb-6">
+      <div class="mb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8956A]" data-i18n="contactModal.label">Get in Touch</div>
+      <h3 class="text-2xl font-normal text-white" style="font-family:'Cormorant Garamond',Georgia,serif;" data-i18n="contactModal.title">Send a Message</h3>
+    </div>
+    <form id="contactForm" action="https://formspree.io/f/mbdvbkrp" method="POST" onsubmit="handleContactSubmit(event)" class="flex flex-col gap-4">
+      <input type="hidden" name="_subject" value="New inquiry from Iris Atelier Studio website" />
+      <div>
+        <label class="mb-1.5 block text-[11px] uppercase tracking-wider text-white/40" data-i18n="contactModal.name">Name</label>
+        <input type="text" name="name" required placeholder="Your name" data-i18n-placeholder="contactModal.namePh" class="w-full rounded border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition focus:border-[#B8956A]" />
+      </div>
+      <div>
+        <label class="mb-1.5 block text-[11px] uppercase tracking-wider text-white/40" data-i18n="contactModal.email">Email</label>
+        <input type="email" name="email" required placeholder="you@email.com" data-i18n-placeholder="contactModal.emailPh" class="w-full rounded border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition focus:border-[#B8956A]" />
+      </div>
+      <div>
+        <label class="mb-1.5 block text-[11px] uppercase tracking-wider text-white/40" data-i18n="contactModal.message">Message</label>
+        <textarea name="message" required rows="4" placeholder="Tell me a bit about your project..." data-i18n-placeholder="contactModal.messagePh" class="w-full resize-none rounded border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/25 outline-none transition focus:border-[#B8956A]"></textarea>
+      </div>
+      <button type="submit" class="mt-2 w-full rounded bg-[#B8956A] py-3 text-xs font-medium uppercase tracking-[0.08em] text-[#1C1B19] transition hover:bg-[#D4B896] disabled:opacity-60" data-i18n="contactModal.submit">Send</button>
+      <p id="contactFormStatus" class="min-h-[16px] text-center text-xs"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  const CATS = {
+    landing: { en: "Landing Page", zh: "落地页" },
+    booking: { en: "Booking Page", zh: "预约页" },
+    brand:   { en: "Brand Site", zh: "品牌网站" }
+  };
+
+  const ITEMS = [
+    { id:1, cat:"landing", en:{t:"Yoga Studio Landing Page", d:"A calming one-page site to convert visitors into first-class bookings."}, zh:{t:"瑜伽工作室落地页", d:"平静舒缓的单页网站，将访客转化为首次预约学员。"} },
+    { id:2, cat:"landing", en:{t:"Luxury Real Estate Agent Landing Page", d:"A trust-driven page with a glassmorphism search card and featured listings to capture buyer leads."}, zh:{t:"高端房地产经纪人落地页", d:"毛玻璃质感搜索卡片与精选房源展示，专为捕获买家线索打造的信任型落地页。"} },
+    { id:3, cat:"landing", en:{t:"Boutique Fitness Studio Landing Page", d:"A bold, high-energy page with hover:scale-105 CTAs built to fill class slots fast."}, zh:{t:"精品健身工作室落地页", d:"风格硬朗充满能量，配合按钮微交互，快速排满课程名额的落地页。"} },
+    { id:4, cat:"landing", en:{t:"Law Firm Consultation Landing Page", d:"A serious, serif-led page that builds deep trust and drives consultation requests."}, zh:{t:"律师事务所咨询落地页", d:"衬线体标题营造深度信任感，引导用户发起预约咨询的落地页。"} },
+    { id:5, cat:"booking", en:{t:"Nail Salon Booking Page", d:"A delicate, rounded-corner booking page with a curated portfolio gallery."}, zh:{t:"美甲店预约页", d:"圆角柔美的预约页面，附带精选作品展示画廊。"} },
+    { id:6, cat:"booking", en:{t:"Massage Therapy Booking Page", d:"An extremely spacious, zen booking experience for returning wellness clients."}, zh:{t:"按摩理疗预约页", d:"极致留白的禅意预约体验，专为复购疗愈客户设计。"} },
+    { id:7, cat:"booking", en:{t:"Dental Clinic Booking Page", d:"A clean, accessible booking page with icon-led service selection for every age group."}, zh:{t:"牙科诊所预约页", d:"清晰易用的图标式服务选择，照顾各年龄段用户的预约页。"} },
+    { id:8, cat:"booking", en:{t:"Photography Studio Booking Page", d:"A high-contrast gallery-style booking page with packages and deposit checkout."}, zh:{t:"摄影工作室预约页", d:"高对比度画廊风格的预约页，含套餐选择与订金支付。"} },
+    { id:9, cat:"brand", en:{t:"Coffee Roastery Brand Site", d:"A warm, story-driven site celebrating handcrafted roasting and origin culture."}, zh:{t:"精品咖啡烘焙品牌站", d:"温暖叙事的品牌网站，展现手工烘焙工艺与产地文化。"} },
+    { id:10, cat:"brand", en:{t:"Restaurant Brand Site", d:"An appetite-driven site with full-bleed food photography and a prominent reserve button."}, zh:{t:"餐厅品牌网站", d:"唤起食欲的全屏美食摄影网站，“立即订座”按钮格外醒目。"} },
+    { id:11, cat:"brand", en:{t:"Skincare DTC Brand Site", d:"A pure, premium single-page site built around ingredient storytelling and soft shadows."}, zh:{t:"护肤品牌DTC独立站", d:"纯净高级的单页网站，围绕成分故事与柔和阴影质感展开。"} },
+    { id:12, cat:"brand", en:{t:"Handmade Jewelry Brand Site", d:"A luxurious black-and-gold gallery showcasing limited-edition craftsmanship."}, zh:{t:"手工珠宝品牌站", d:"黑金奢华画廊感网站，展示限量款工艺珍品。"} },
+    { id:13, cat:"landing", en:{t:"Women's Fashion Ecommerce Landing Page", d:"A trendy, irregular-grid landing page with hover-zoom imagery for the new season."}, zh:{t:"女装潮流电商落地页", d:"不规则网格布局，图片悬停放大，展现当季潮流新品。"} },
+    { id:14, cat:"booking", en:{t:"Laundry Pickup & Delivery Landing Page", d:"A simple, efficient page highlighting transparent pricing and a one-second booking button."}, zh:{t:"洗衣店上门取送落地页", d:"简约高效，透明定价与一秒直达的预约按钮清晰可见。"} }
+  ];
+
+  const TRANSLATIONS = {
+    en: {
+      "nav.about": "About", "nav.services": "Services", "nav.packages": "Packages",
+      "nav.portfolio": "Portfolio", "nav.cta": "Book a Call",
+      "pg.label": "Portfolio",
+      "pg.title": "14 kinds of work,<br /><em>one flexible studio</em>",
+      "pg.intro": "A showcase of the different project types I take on — from full websites to quick weekly support. These are illustrative samples only.",
+      "filter.all": "All",
+      "cta.label": "Let's Build", "cta.h2": "Ready to build<br /><em>something useful?</em>",
+      "cta.intro": "Let's talk about your website, app, or automation needs and see if I'm the right fit.",
+      "cta.btn1": "Book a free 15-min call", "cta.btn2": "Send a message",
+      "contact.wechat": "WeChat: Grace_45678", "contact.phone": "Phone: 510-565-8457",
+      "footer.copy": "© 2026 Iris Atelier Studio · New York",
+      "footer.contact": "WeChat: Grace_45678 · Phone: 510-565-8457 · jadegao333@gmail.com",
+      "contactModal.label": "Get in Touch", "contactModal.title": "Send a Message",
+      "contactModal.name": "Name", "contactModal.namePh": "Your name",
+      "contactModal.email": "Email", "contactModal.emailPh": "you@email.com",
+      "contactModal.message": "Message", "contactModal.messagePh": "Tell me a bit about your project...",
+      "contactModal.submit": "Send", "contactModal.sending": "Sending...",
+      "contactModal.success": "Thanks — I'll get back to you within 24 hours.",
+      "contactModal.error": "Something went wrong — please email me directly at jadegao333@gmail.com."
+    },
+    zh: {
+      "nav.about": "关于", "nav.services": "服务", "nav.packages": "套餐",
+      "nav.portfolio": "作品集", "nav.cta": "预约通话",
+      "pg.label": "作品集",
+      "pg.title": "14种项目类型，<br /><em>一个灵活的工作室</em>",
+      "pg.intro": "展示我承接的不同类型项目——从完整网站到每周快速支持。以下仅为示例展示。",
+      "filter.all": "全部",
+      "cta.label": "开始合作", "cta.h2": "准备好<br /><em>打造有用的东西了吗？</em>",
+      "cta.intro": "聊聊你的网站、应用或自动化需求，看看我是否适合。",
+      "cta.btn1": "预约免费15分钟通话", "cta.btn2": "发送消息",
+      "contact.wechat": "微信：Grace_45678", "contact.phone": "电话：510-565-8457",
+      "footer.copy": "© 2026 Iris Atelier Studio · 纽约",
+      "footer.contact": "微信：Grace_45678 · 电话：510-565-8457 · jadegao333@gmail.com",
+      "contactModal.label": "联系我", "contactModal.title": "发送消息",
+      "contactModal.name": "姓名", "contactModal.namePh": "你的姓名",
+      "contactModal.email": "邮箱", "contactModal.emailPh": "you@email.com",
+      "contactModal.message": "咨询内容", "contactModal.messagePh": "简单介绍一下你的项目……",
+      "contactModal.submit": "发送", "contactModal.sending": "发送中...",
+      "contactModal.success": "谢谢，我会在24小时内回复你。",
+      "contactModal.error": "出了点问题——请直接发邮件至 jadegao333@gmail.com。"
+    }
+  };
+
+  // ── Flagship example: a real HTML + Tailwind CSS landing page for the Yoga Studio item ──
+const YOGA_LANDING_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Still Water Yoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { sand: '#F3EEE6', sage: '#8FA084', sagedark: '#5F6F57', stone: '#E4DFD4', ink: '#33312B' },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+<\/script>
+<style>
+  body { font-family: 'DM Sans', sans-serif; }
+  .font-serif-custom { font-family: 'Cormorant Garamond', serif; }
+</style>
+</head>
+<body class="bg-sand text-ink antialiased">
+
+  <nav class="flex items-center justify-between px-8 md:px-16 py-6">
+    <div class="font-serif-custom text-xl tracking-wide">Still Water <span class="text-sage">Yoga</span></div>
+    <div class="hidden md:flex items-center gap-10 text-xs tracking-widest uppercase text-ink/60">
+      <a href="#" class="hover:text-ink">Classes</a>
+      <a href="#" class="hover:text-ink">Teachers</a>
+      <a href="#" class="hover:text-ink">Pricing</a>
+    </div>
+    <a href="#" class="text-xs tracking-widest uppercase bg-ink text-sand px-5 py-3 rounded-sm hover:bg-sagedark transition">Reserve a Mat</a>
+  </nav>
+
+  <header class="px-8 md:px-16 pt-10 pb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-xs tracking-[0.25em] uppercase text-sage mb-6">New York &middot; Mindful Movement</p>
+      <h1 class="font-serif-custom text-5xl md:text-6xl leading-tight font-light">
+        Breathe.<br />Move.<br /><span class="italic text-sage">Return to yourself.</span>
+      </h1>
+      <p class="mt-6 text-ink/60 max-w-sm leading-relaxed">
+        A quiet studio for slow, intentional practice. Small classes, natural light, and instructors who remember your name.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#" class="bg-sagedark text-sand px-8 py-4 rounded-sm text-xs tracking-widest uppercase hover:bg-ink transition">Reserve Your Mat</a>
+        <a href="#" class="border border-ink/20 px-8 py-4 rounded-sm text-xs tracking-widest uppercase hover:border-sage hover:text-sage transition">View Class Schedule</a>
+      </div>
+    </div>
+    <div class="relative">
+      <img src="https://picsum.photos/seed/still-water-yoga/700/560" class="rounded-sm w-full h-[420px] object-cover" alt="Yoga studio" />
+      <div class="absolute -bottom-6 -left-6 bg-white rounded-sm shadow-lg px-6 py-5">
+        <div class="font-serif-custom text-3xl text-sagedark">12</div>
+        <div class="text-[10px] tracking-widest uppercase text-ink/50 mt-1">Years in Practice</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="px-8 md:px-16 py-20 bg-stone/50 grid md:grid-cols-3 gap-10 text-center">
+    <div>
+      <div class="text-3xl mb-4">&#9679;</div>
+      <h3 class="font-serif-custom text-xl mb-2">Breath</h3>
+      <p class="text-sm text-ink/60 leading-relaxed">Every class begins in stillness. Pranayama grounds the body before it moves.</p>
+    </div>
+    <div>
+      <div class="text-3xl mb-4">&#9670;</div>
+      <h3 class="font-serif-custom text-xl mb-2">Presence</h3>
+      <p class="text-sm text-ink/60 leading-relaxed">No mirrors, no rankings, no rush. Just you, your mat, and the next breath.</p>
+    </div>
+    <div>
+      <div class="text-3xl mb-4">&#9651;</div>
+      <h3 class="font-serif-custom text-xl mb-2">Community</h3>
+      <p class="text-sm text-ink/60 leading-relaxed">A small, familiar studio where the instructors know your name and your practice.</p>
+    </div>
+  </section>
+
+  <section class="px-8 md:px-16 py-20">
+    <div class="text-center mb-14">
+      <p class="text-xs tracking-[0.25em] uppercase text-sage mb-3">This Week</p>
+      <h2 class="font-serif-custom text-3xl md:text-4xl font-light">Find your class</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-sm p-8 border border-ink/5">
+        <div class="text-xs tracking-widest uppercase text-sage mb-3">7:00 AM &middot; 60 min</div>
+        <h3 class="font-serif-custom text-2xl mb-3">Morning Flow</h3>
+        <p class="text-sm text-ink/60 leading-relaxed mb-6">A gentle vinyasa to greet the day, paced for every level.</p>
+        <a href="#" class="text-xs tracking-widest uppercase text-sagedark hover:text-ink">Reserve &rarr;</a>
+      </div>
+      <div class="bg-white rounded-sm p-8 border border-ink/5">
+        <div class="text-xs tracking-widest uppercase text-sage mb-3">6:00 PM &middot; 75 min</div>
+        <h3 class="font-serif-custom text-2xl mb-3">Restorative</h3>
+        <p class="text-sm text-ink/60 leading-relaxed mb-6">Supported, unhurried postures to release the day&rsquo;s tension.</p>
+        <a href="#" class="text-xs tracking-widest uppercase text-sagedark hover:text-ink">Reserve &rarr;</a>
+      </div>
+      <div class="bg-white rounded-sm p-8 border border-ink/5">
+        <div class="text-xs tracking-widest uppercase text-sage mb-3">8:30 PM &middot; 45 min</div>
+        <h3 class="font-serif-custom text-2xl mb-3">Sound Bath</h3>
+        <p class="text-sm text-ink/60 leading-relaxed mb-6">Close the week in stillness, held by singing bowls and breath.</p>
+        <a href="#" class="text-xs tracking-widest uppercase text-sagedark hover:text-ink">Reserve &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-8 md:px-16 py-20 bg-sagedark text-sand text-center">
+    <p class="font-serif-custom italic text-2xl md:text-3xl max-w-2xl mx-auto leading-relaxed">
+      &ldquo;The only studio in the city where I actually leave calmer than I arrived.&rdquo;
+    </p>
+    <p class="mt-6 text-xs tracking-widest uppercase text-sand/60">&mdash; A Still Water Student</p>
+  </section>
+
+  <section class="px-8 md:px-16 py-16 text-center">
+    <h2 class="font-serif-custom text-3xl font-light mb-4">Your first class is on us</h2>
+    <p class="text-ink/60 mb-8">New students practice free for their first visit &mdash; no strings attached.</p>
+    <a href="#" class="bg-ink text-sand px-10 py-4 rounded-sm text-xs tracking-widest uppercase hover:bg-sagedark transition inline-block">Reserve Your Mat</a>
+  </section>
+
+  <footer class="px-8 md:px-16 py-8 border-t border-ink/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-ink/40">
+    <div class="font-serif-custom text-sm text-ink/60">Still Water <span class="text-sage">Yoga</span> &middot; 静水瑜伽</div>
+    <div>&copy; 2026 Still Water Yoga &middot; Brooklyn, NY</div>
+  </footer>
+
+</body>
+</html>`;
+
+  // ── Magazine-style "finished product" poster cards for items 2-14 ──
+  // ── 13 more real HTML + Tailwind CSS site previews, one per detailed business brief ──
+  const SITE_HTML = {
+    1: YOGA_LANDING_HTML,
+    2: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harlow & Co. Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#EDEAE3] text-[#2B2B2B]">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-xl tracking-widest">HARLOW <span class="text-[#B8956A]">&amp; CO.</span></div>
+  <a href="#" class="text-xs uppercase tracking-widest border border-[#2B2B2B] px-6 py-3 hover:bg-[#2B2B2B] hover:text-white transition">Schedule a Tour</a>
+</nav>
+<header class="relative h-[420px]">
+  <img src="https://loremflickr.com/1280/420/realestate,mansion" onerror="this.onerror=null;this.src='https://picsum.photos/seed/re-hero/1280/420'" class="absolute inset-0 w-full h-full object-cover" alt="Luxury home" />
+  <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
+  <div class="absolute bottom-16 left-10 max-w-md">
+    <p class="text-[#D4B896] text-xs tracking-[0.3em] uppercase mb-3">Manhattan &middot; Est. 2010</p>
+    <h1 class="font-display text-white text-5xl leading-tight">Find your<br/><em class="not-italic text-[#D4B896]">forever</em> address.</h1>
+  </div>
+</header>
+<div class="max-w-4xl mx-auto px-10 -mt-8 relative z-10">
+  <div class="backdrop-blur-md bg-white/70 rounded-lg shadow-xl p-5 border border-white/50 flex gap-3">
+    <div class="text-xs uppercase tracking-widest text-[#8A8578] self-center pl-2">Search</div>
+    <input class="flex-1 bg-white/80 rounded px-3 py-2 text-sm" placeholder="Neighborhood, price, beds..." />
+    <button class="bg-[#B8956A] text-white px-5 rounded text-sm">Search</button>
+  </div>
+</div>
+<section class="pt-16 pb-16 px-10 max-w-4xl mx-auto">
+  <h2 class="font-display text-2xl mb-8">Featured Listings</h2>
+  <div class="grid grid-cols-3 gap-6">
+    <div class="rounded-lg overflow-hidden shadow-sm bg-white">
+      <img src="https://loremflickr.com/400/220/house,exterior" onerror="this.onerror=null;this.src='https://picsum.photos/seed/re-1/400/220'" class="w-full h-32 object-cover" alt="Listing" />
+      <div class="p-4"><div class="font-display text-lg">$2.4M</div><div class="text-xs text-[#8A8578] mt-1">4 Bed &middot; SoHo Loft</div></div>
+    </div>
+    <div class="rounded-lg overflow-hidden shadow-sm bg-white">
+      <img src="https://loremflickr.com/400/220/house,modern" onerror="this.onerror=null;this.src='https://picsum.photos/seed/re-2/400/220'" class="w-full h-32 object-cover" alt="Listing" />
+      <div class="p-4"><div class="font-display text-lg">$1.8M</div><div class="text-xs text-[#8A8578] mt-1">3 Bed &middot; Tribeca</div></div>
+    </div>
+    <div class="rounded-lg overflow-hidden shadow-sm bg-white">
+      <img src="https://loremflickr.com/400/220/house,brownstone" onerror="this.onerror=null;this.src='https://picsum.photos/seed/re-3/400/220'" class="w-full h-32 object-cover" alt="Listing" />
+      <div class="p-4"><div class="font-display text-lg">$3.1M</div><div class="text-xs text-[#8A8578] mt-1">5 Bed &middot; Brooklyn Heights</div></div>
+    </div>
+  </div>
+</section>
+<section class="px-10 py-14 bg-white/60 flex gap-8 items-center max-w-4xl mx-auto rounded-lg mb-16">
+  <img src="https://loremflickr.com/220/220/portrait,professional" onerror="this.onerror=null;this.src='https://picsum.photos/seed/re-agent/220/220'" class="w-32 h-32 rounded-full object-cover" alt="Agent" />
+  <div>
+    <h3 class="font-display text-xl mb-2">Meet Sarah Harlow</h3>
+    <p class="text-sm text-[#5A554A] leading-relaxed max-w-md">15 years selling Manhattan's most storied addresses. Discreet, data-driven, and deeply local.</p>
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#8A8578] border-t border-black/10">&copy; 2026 Harlow &amp; Co. Real Estate</footer>
+</body>
+</html>`,
+    3: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pulse Fitness Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#0A0A0A] text-white">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="text-xl font-black tracking-widest">PULSE<span class="text-[#B6FF3C]">.</span></div>
+  <a href="#" class="bg-[#B6FF3C] text-black text-xs font-bold uppercase px-6 py-3 rounded-full hover:scale-105 active:scale-95 transition-transform">Claim Your Spot</a>
+</nav>
+<header class="px-10 pt-8 pb-16 text-center">
+  <p class="text-[#B6FF3C] text-xs tracking-[0.3em] uppercase mb-4">Brooklyn &middot; 24/7 Access</p>
+  <h1 class="text-6xl md:text-7xl font-black leading-none mb-6">STOP<br/>WAITING.</h1>
+  <p class="text-white/50 max-w-md mx-auto mb-8">High-intensity classes, real coaches, real results. First class is free.</p>
+  <button class="bg-[#B6FF3C] text-black font-bold uppercase text-sm px-10 py-5 rounded-full hover:scale-105 active:scale-95 transition-transform">Book Free Class &rarr;</button>
+</header>
+<section class="px-10 pb-16 grid grid-cols-4 gap-4 max-w-5xl mx-auto">
+  <div class="bg-white/5 rounded-xl p-5 border border-white/10"><div class="text-[#B6FF3C] text-xs uppercase mb-2">6:00 AM</div><div class="font-bold mb-1">HIIT Burn</div><div class="text-xs text-white/40">3 spots left</div></div>
+  <div class="bg-white/5 rounded-xl p-5 border border-white/10"><div class="text-[#B6FF3C] text-xs uppercase mb-2">12:00 PM</div><div class="font-bold mb-1">Power Cycle</div><div class="text-xs text-white/40">5 spots left</div></div>
+  <div class="bg-white/5 rounded-xl p-5 border border-white/10"><div class="text-[#B6FF3C] text-xs uppercase mb-2">6:00 PM</div><div class="font-bold mb-1">Strength Lab</div><div class="text-xs text-white/40">2 spots left</div></div>
+  <div class="bg-white/5 rounded-xl p-5 border border-white/10"><div class="text-[#B6FF3C] text-xs uppercase mb-2">7:30 PM</div><div class="font-bold mb-1">Sprint 45</div><div class="text-xs text-white/40">Full</div></div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-white/30 border-t border-white/10">&copy; 2026 Pulse Fitness Studio</footer>
+</body>
+</html>`,
+    4: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sterling & Blake LLP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#F0ECE3] text-[#1B2A4A]">
+<nav class="flex items-center justify-between px-10 py-8">
+  <div class="font-display text-xl tracking-widest">STERLING &amp; BLAKE</div>
+  <a href="#" class="text-xs uppercase tracking-widest border border-[#1B2A4A] px-6 py-3">Request a Consultation</a>
+</nav>
+<header class="px-10 py-16 max-w-2xl mx-auto text-center">
+  <p class="text-xs uppercase tracking-[0.3em] text-[#8A7B5C] mb-6">Corporate &amp; Civil Litigation</p>
+  <h1 class="font-display text-5xl leading-tight mb-6">Counsel worth<br/>your trust.</h1>
+  <p class="text-[#1B2A4A]/60 max-w-md mx-auto">Thirty years representing Fortune 500 companies and discerning individuals alike.</p>
+</header>
+<section class="px-10 py-14 bg-white grid grid-cols-3 gap-10 max-w-4xl mx-auto text-center border-y border-[#1B2A4A]/10">
+  <div><div class="font-display text-4xl text-[#1B2A4A]">30+</div><div class="text-xs uppercase tracking-widest text-[#8A7B5C] mt-2">Years Practicing</div></div>
+  <div><div class="font-display text-4xl text-[#1B2A4A]">98%</div><div class="text-xs uppercase tracking-widest text-[#8A7B5C] mt-2">Cases Won</div></div>
+  <div><div class="font-display text-4xl text-[#1B2A4A]">$2B+</div><div class="text-xs uppercase tracking-widest text-[#8A7B5C] mt-2">Recovered</div></div>
+</section>
+<section class="px-10 py-16 max-w-3xl mx-auto text-center">
+  <h2 class="font-display text-2xl mb-4">Practice Areas</h2>
+  <p class="text-sm text-[#1B2A4A]/60 leading-relaxed">Commercial Litigation &middot; Mergers &amp; Acquisitions &middot; Employment Law &middot; Intellectual Property</p>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#1B2A4A]/40">&copy; 2026 Sterling &amp; Blake LLP</footer>
+</body>
+</html>`,
+    5: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blush Nail Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#FFFBF7] text-[#5A3E44]">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-xl">Blush <span class="text-[#C98A9A]">Nail Studio</span></div>
+  <a href="#" class="bg-[#F5D9DE] text-[#8A4E5C] text-xs uppercase tracking-widest px-6 py-3 rounded-full">Book Now</a>
+</nav>
+<header class="px-10 py-14 grid md:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
+  <div>
+    <p class="text-[#C98A9A] text-xs uppercase tracking-[0.3em] mb-4">Est. 2018</p>
+    <h1 class="font-display text-4xl mb-4 leading-tight">Soft hands,<br/>softer moments.</h1>
+    <p class="text-[#8A6B72] mb-6">Gel, art, and care &mdash; book your next set in under a minute.</p>
+    <button class="bg-[#C98A9A] text-white text-xs uppercase tracking-widest px-8 py-4 rounded-full">Reserve Your Set</button>
+  </div>
+  <img src="https://loremflickr.com/500/340/manicure,nails" onerror="this.onerror=null;this.src='https://picsum.photos/seed/nail-hero/500/340'" class="rounded-3xl w-full h-64 object-cover" alt="Manicure" />
+</header>
+<section class="px-10 pb-16 max-w-4xl mx-auto">
+  <h2 class="font-display text-xl mb-6">Our Work</h2>
+  <div class="grid grid-cols-4 gap-4">
+    <img src="https://loremflickr.com/200/200/nailart" onerror="this.onerror=null;this.src='https://picsum.photos/seed/nail-1/200/200'" class="rounded-3xl w-full h-28 object-cover hover:opacity-80 transition-opacity" alt="Nail art" />
+    <img src="https://loremflickr.com/200/200/manicure" onerror="this.onerror=null;this.src='https://picsum.photos/seed/nail-2/200/200'" class="rounded-3xl w-full h-28 object-cover hover:opacity-80 transition-opacity" alt="Nail art" />
+    <img src="https://loremflickr.com/200/200/pedicure" onerror="this.onerror=null;this.src='https://picsum.photos/seed/nail-3/200/200'" class="rounded-3xl w-full h-28 object-cover hover:opacity-80 transition-opacity" alt="Nail art" />
+    <img src="https://loremflickr.com/200/200/nails,pink" onerror="this.onerror=null;this.src='https://picsum.photos/seed/nail-4/200/200'" class="rounded-3xl w-full h-28 object-cover hover:opacity-80 transition-opacity" alt="Nail art" />
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#8A6B72] border-t border-[#F5D9DE]">&copy; 2026 Blush Nail Studio</footer>
+</body>
+</html>`,
+    6: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stillwater Therapy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#EDE9E0] text-[#4A5D4E]">
+<nav class="flex items-center justify-between px-10 py-8">
+  <div class="font-display text-lg tracking-widest">STILLWATER THERAPY</div>
+  <a href="#" class="text-xs uppercase tracking-widest border-b border-[#4A5D4E] pb-1">Book a Session</a>
+</nav>
+<header class="px-10 py-28 text-center max-w-lg mx-auto">
+  <h1 class="font-display text-4xl leading-relaxed mb-8">A quiet hour,<br/>just for you.</h1>
+  <p class="text-[#6B7364] mb-10">60 &amp; 90 minute sessions. Same therapist, every time, if you'd like.</p>
+  <a href="#" class="inline-block border border-[#4A5D4E] text-[#4A5D4E] text-xs uppercase tracking-widest px-10 py-4 rounded-full">Reserve Your Time</a>
+</header>
+<footer class="px-10 py-10 text-center text-xs text-[#8A9080]">&copy; 2026 Stillwater Therapy</footer>
+</body>
+</html>`,
+    7: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BrightSmile Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-white text-[#0F3A47]">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-xl text-[#1F7A99]">BrightSmile Dental</div>
+  <a href="#" class="bg-[#1F7A99] text-white text-sm px-6 py-3 rounded-lg">Book Appointment</a>
+</nav>
+<header class="px-10 py-14 text-center bg-[#EAF6FA]">
+  <h1 class="font-display text-4xl text-[#0F3A47] mb-4">Healthy smiles,<br/>simply booked.</h1>
+  <p class="text-[#3E6E7C] max-w-md mx-auto">Choose your visit type below &mdash; confirmed instantly, reminders included.</p>
+</header>
+<section class="px-10 py-14 grid grid-cols-3 gap-6 max-w-3xl mx-auto">
+  <div class="rounded-2xl border-2 border-[#CDEAF2] p-8 text-center hover:border-[#1F7A99] transition"><div class="text-3xl mb-3">&#129666;</div><div class="font-bold mb-3">Cleaning</div><button class="text-xs uppercase tracking-widest bg-[#EAF6FA] text-[#1F7A99] px-4 py-2 rounded-full">Select</button></div>
+  <div class="rounded-2xl border-2 border-[#CDEAF2] p-8 text-center hover:border-[#1F7A99] transition"><div class="text-3xl mb-3">&#10024;</div><div class="font-bold mb-3">Whitening</div><button class="text-xs uppercase tracking-widest bg-[#EAF6FA] text-[#1F7A99] px-4 py-2 rounded-full">Select</button></div>
+  <div class="rounded-2xl border-2 border-[#CDEAF2] p-8 text-center hover:border-[#1F7A99] transition"><div class="text-3xl mb-3">&#128522;</div><div class="font-bold mb-3">Checkup</div><button class="text-xs uppercase tracking-widest bg-[#EAF6FA] text-[#1F7A99] px-4 py-2 rounded-full">Select</button></div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#5A8B99] bg-[#EAF6FA]">&copy; 2026 BrightSmile Dental</footer>
+</body>
+</html>`,
+    8: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Noir Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-black text-white">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="text-lg tracking-[0.3em] uppercase">Noir Studio</div>
+  <a href="#" class="text-xs uppercase tracking-widest border border-white/30 px-6 py-3">Book a Session</a>
+</nav>
+<header class="relative h-[360px]">
+  <img src="https://loremflickr.com/1280/360/camera,studio" onerror="this.onerror=null;this.src='https://picsum.photos/seed/photo-hero/1280/360'" class="w-full h-full object-cover grayscale" alt="Studio" />
+  <div class="absolute inset-0 bg-black/40 flex items-end p-10">
+    <h1 class="text-4xl font-light tracking-wide">Every frame,<br/>a story.</h1>
+  </div>
+</header>
+<section class="grid grid-cols-3 gap-1">
+  <img src="https://loremflickr.com/430/240/portrait,bw" onerror="this.onerror=null;this.src='https://picsum.photos/seed/photo-1/430/240'" class="w-full aspect-video object-cover" alt="Portfolio" />
+  <img src="https://loremflickr.com/430/240/wedding,bw" onerror="this.onerror=null;this.src='https://picsum.photos/seed/photo-2/430/240'" class="w-full aspect-video object-cover" alt="Portfolio" />
+  <img src="https://loremflickr.com/430/240/fashion,bw" onerror="this.onerror=null;this.src='https://picsum.photos/seed/photo-3/430/240'" class="w-full aspect-video object-cover" alt="Portfolio" />
+</section>
+<section class="px-10 py-14 grid grid-cols-3 gap-6 max-w-4xl mx-auto text-center">
+  <div class="border border-white/15 p-8 rounded"><div class="font-display text-xl mb-2">Basic</div><div class="text-white/50 text-sm mb-4">1 hr &middot; 20 photos</div><div class="text-lg">$350</div></div>
+  <div class="border border-white/30 p-8 rounded bg-white/5"><div class="font-display text-xl mb-2">Pro</div><div class="text-white/50 text-sm mb-4">2 hr &middot; 50 photos</div><div class="text-lg">$650</div></div>
+  <div class="border border-white/15 p-8 rounded"><div class="font-display text-xl mb-2">Premium</div><div class="text-white/50 text-sm mb-4">Full day &middot; All photos</div><div class="text-lg">$1,400</div></div>
+</section>
+<p class="text-center text-xs text-white/30 pb-10">50% deposit required to reserve your date</p>
+<footer class="px-10 py-8 text-center text-xs text-white/30 border-t border-white/10">&copy; 2026 Noir Studio</footer>
+</body>
+</html>`,
+    9: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ember & Oak Roasters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#F3E7DE] text-[#3D2C20]">
+<nav class="flex items-center justify-between px-10 py-6 bg-[#3D2C20] text-[#F3E7DE]">
+  <div class="font-display text-xl">Ember &amp; Oak Roasters</div>
+  <a href="#" class="text-xs uppercase tracking-widest border border-[#D9B98A] px-6 py-3">Shop Beans</a>
+</nav>
+<header class="px-10 py-16 text-center">
+  <p class="text-xs uppercase tracking-[0.3em] text-[#8A5A3C] mb-4">Small Batch &middot; Since 2015</p>
+  <h1 class="font-display text-4xl mb-4">Roasted slow.<br/>Poured with care.</h1>
+</header>
+<section class="px-10 py-14 grid md:grid-cols-2 gap-10 max-w-4xl mx-auto items-center bg-[#3D2C20] text-[#F3E7DE] rounded-lg mx-6">
+  <img src="https://loremflickr.com/500/320/coffee,roastery" onerror="this.onerror=null;this.src='https://picsum.photos/seed/coffee-hero/500/320'" class="rounded object-cover w-full h-56" alt="Roastery" />
+  <div>
+    <h2 class="font-display text-2xl mb-4">Our Story</h2>
+    <p class="text-[#D9C7B4] text-sm leading-relaxed">Founded on a single roaster in a Brooklyn garage, we still hand-select every origin lot and roast in small batches &mdash; because coffee this good can't be rushed.</p>
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#8A5A3C] mt-10">&copy; 2026 Ember &amp; Oak Roasters</footer>
+</body>
+</html>`,
+    10: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La Vigne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#3A0E14] text-white">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-xl tracking-widest">La Vigne</div>
+  <a href="#" class="bg-[#C9A15A] text-[#3A0E14] text-xs uppercase tracking-widest px-6 py-3 rounded-full font-bold">Reserve a Table</a>
+</nav>
+<header class="relative h-[400px]">
+  <img src="https://loremflickr.com/1280/400/restaurant,food" onerror="this.onerror=null;this.src='https://picsum.photos/seed/resto-hero/1280/400'" class="absolute inset-0 w-full h-full object-cover" alt="Restaurant" />
+  <div class="absolute inset-0 bg-gradient-to-t from-[#3A0E14] via-[#3A0E14]/40 to-transparent"></div>
+  <div class="relative h-full flex flex-col justify-end px-10 pb-10">
+    <p class="text-[#E8C9A0] text-xs uppercase tracking-[0.3em] mb-3">French-American &middot; SoHo</p>
+    <h1 class="font-display text-5xl mb-6">Dinner, done<br/>beautifully.</h1>
+    <a href="#" class="inline-block bg-[#C9A15A] text-[#3A0E14] font-bold text-sm uppercase px-8 py-4 rounded-full w-fit">Reserve Now &rarr;</a>
+  </div>
+</header>
+<section class="px-10 py-14 max-w-2xl mx-auto">
+  <h2 class="font-display text-2xl mb-6 text-center text-[#E8C9A0]">Tonight's Menu</h2>
+  <div class="space-y-4">
+    <div class="flex justify-between border-b border-[#C9A15A]/30 pb-4"><span>Duck Confit, Cherry Gastrique</span><span>$38</span></div>
+    <div class="flex justify-between border-b border-[#C9A15A]/30 pb-4"><span>Seared Scallops, Brown Butter</span><span>$42</span></div>
+    <div class="flex justify-between border-b border-[#C9A15A]/30 pb-4"><span>Wagyu Onglet, Bordelaise</span><span>$56</span></div>
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-white/50">&copy; 2026 La Vigne</footer>
+</body>
+</html>`,
+    11: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen Skincare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#EDEDED] text-[#2A2A28]">
+<nav class="flex items-center justify-between px-10 py-8">
+  <div class="font-display text-lg tracking-[0.2em] uppercase">LUMEN</div>
+  <a href="#" class="text-xs uppercase tracking-widest">Shop Now</a>
+</nav>
+<header class="px-10 py-20 text-center max-w-lg mx-auto">
+  <h1 class="font-display text-5xl italic mb-6">Barefaced,<br/>by design.</h1>
+  <p class="text-[#6B6B68]">Three ingredients. Zero fillers. Visible results in four weeks.</p>
+</header>
+<section class="px-10 pb-20 flex justify-center">
+  <div class="bg-white rounded-2xl shadow-xl shadow-black/5 p-10 flex items-center gap-8 max-w-xl">
+    <img src="https://loremflickr.com/220/220/skincare,cosmetics" onerror="this.onerror=null;this.src='https://picsum.photos/seed/skincare-hero/220/220'" class="w-32 h-32 object-cover rounded-xl" alt="Serum" />
+    <div>
+      <div class="font-display text-2xl mb-2">The Hyaluronic Serum</div>
+      <p class="text-sm text-[#6B6B68] mb-4">Weightless hydration, all day.</p>
+      <div class="text-lg">$68</div>
+    </div>
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#8A8A85] border-t border-black/5">&copy; 2026 Lumen Skincare</footer>
+</body>
+</html>`,
+    12: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aurel Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-black text-white">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-lg tracking-[0.3em]">AUREL</div>
+  <a href="#" class="text-xs uppercase tracking-widest border border-[#C9A15A] px-6 py-3">View Collection</a>
+</nav>
+<header class="relative h-[360px]">
+  <img src="https://loremflickr.com/1280/360/jewelry,gold" onerror="this.onerror=null;this.src='https://picsum.photos/seed/jewel-hero/1280/360'" class="w-full h-full object-cover" alt="Jewelry" />
+  <div class="absolute inset-0 bg-black/55 flex items-center justify-center">
+    <h1 class="font-display text-4xl text-center">Worn once.<br/>Owned forever.</h1>
+  </div>
+</header>
+<section class="px-10 py-14 grid grid-cols-3 gap-px bg-[#C9A15A]/20 max-w-4xl mx-auto">
+  <div class="border border-[#C9A15A]/40 bg-black p-6 text-center"><img src="https://loremflickr.com/200/150/ring,macro" onerror="this.onerror=null;this.src='https://picsum.photos/seed/jewel-1/200/150'" class="w-full h-24 object-cover mb-3" alt="Ring" /><div class="text-[#C9A15A] text-xs tracking-widest">LIMITED &middot; NO.01</div></div>
+  <div class="border border-[#C9A15A]/40 bg-black p-6 text-center"><img src="https://loremflickr.com/200/150/necklace,macro" onerror="this.onerror=null;this.src='https://picsum.photos/seed/jewel-2/200/150'" class="w-full h-24 object-cover mb-3" alt="Necklace" /><div class="text-[#C9A15A] text-xs tracking-widest">LIMITED &middot; NO.02</div></div>
+  <div class="border border-[#C9A15A]/40 bg-black p-6 text-center"><img src="https://loremflickr.com/200/150/earrings,macro" onerror="this.onerror=null;this.src='https://picsum.photos/seed/jewel-3/200/150'" class="w-full h-24 object-cover mb-3" alt="Earrings" /><div class="text-[#C9A15A] text-xs tracking-widest">LIMITED &middot; NO.03</div></div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#C9A15A]/60 border-t border-[#C9A15A]/20">&copy; 2026 Aurel Jewelry</footer>
+</body>
+</html>`,
+    13: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison Noir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-[#E4DED7] text-[#3A342C]">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-xl">MAISON NOIR</div>
+  <a href="#" class="bg-[#FF3B6E] text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full">Shop New In</a>
+</nav>
+<header class="px-10 pt-8 pb-6 text-center">
+  <p class="text-[#FF3B6E] text-xs uppercase tracking-[0.3em] mb-3">Fall Collection</p>
+  <h1 class="font-display text-4xl mb-2">Wear the moment.</h1>
+</header>
+<section class="px-10 pb-14 grid grid-cols-3 gap-4 max-w-4xl mx-auto" style="grid-auto-rows:150px;">
+  <div class="row-span-2 rounded-xl overflow-hidden"><img class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" src="https://loremflickr.com/300/460/fashion,model" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fash-1/300/460'" alt="Look 1" /></div>
+  <div class="rounded-xl overflow-hidden"><img class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" src="https://loremflickr.com/300/150/fashion,dress" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fash-2/300/150'" alt="Look 2" /></div>
+  <div class="row-span-2 rounded-xl overflow-hidden"><img class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" src="https://loremflickr.com/300/460/fashion,street" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fash-3/300/460'" alt="Look 3" /></div>
+  <div class="rounded-xl overflow-hidden"><img class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" src="https://loremflickr.com/300/150/fashion,accessories" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fash-4/300/150'" alt="Look 4" /></div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#8A8378] border-t border-black/10">&copy; 2026 Maison Noir</footer>
+</body>
+</html>`,
+    14: `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FreshFold Laundry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"><\/script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body class="bg-white text-[#0F3A56]">
+<nav class="flex items-center justify-between px-10 py-6">
+  <div class="font-display text-lg text-[#2C9CDB]">FreshFold Laundry</div>
+  <a href="#" class="bg-[#2C9CDB] text-white text-sm px-6 py-3 rounded-full">Book Pickup &rarr;</a>
+</nav>
+<header class="px-10 py-16 text-center bg-[#EAF6FC]">
+  <h1 class="font-display text-4xl text-[#0F3A56] mb-4">Laundry, off<br/>your to-do list.</h1>
+  <p class="text-[#3E7C99] mb-8">Free pickup &amp; delivery within 24 hours.</p>
+  <a href="#" class="inline-block bg-[#2C9CDB] text-white text-sm uppercase tracking-widest px-10 py-4 rounded-full">Book Pickup Now</a>
+</header>
+<section class="px-10 py-14 grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+  <div class="bg-white rounded-xl p-8 shadow-sm border border-[#EAF6FC]">
+    <h3 class="font-display text-lg mb-3">Service Area</h3>
+    <p class="text-sm text-[#5A7C8C]">Free pickup within 5 miles of downtown. Same-day service available.</p>
+  </div>
+  <div class="bg-white rounded-xl p-8 shadow-sm border border-[#EAF6FC]">
+    <h3 class="font-display text-lg mb-3">Transparent Pricing</h3>
+    <p class="text-sm text-[#5A7C8C]">$1.75/lb wash &amp; fold. No hidden fees, no minimums.</p>
+  </div>
+</section>
+<footer class="px-10 py-8 text-center text-xs text-[#5A7C8C] bg-[#EAF6FC]">&copy; 2026 FreshFold Laundry</footer>
+</body>
+</html>`,
+  };
+
+
+  let currentLang = 'en';
+  let currentFilter = 'all';
+
+  function renderFilterBar() {
+    const bar = document.getElementById('filterBar');
+    const t = TRANSLATIONS[currentLang];
+    let html = `<button class="filter-btn${currentFilter==='all'?' active':''}" data-filter="all">${t['filter.all']}</button>`;
+    Object.keys(CATS).forEach(key => {
+      html += `<button class="filter-btn${currentFilter===key?' active':''}" data-filter="${key}">${CATS[key][currentLang]}</button>`;
+    });
+    bar.innerHTML = html;
+    bar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        renderFilterBar();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('pfGrid');
+    const t = currentLang;
+    const filtered = ITEMS.filter(item => currentFilter === 'all' || item.cat === currentFilter);
+    grid.innerHTML = filtered
+      .map(item => `
+        <div class="pf-card">
+          <div class="poster" data-site-slot="${item.id}"></div>
+          <div class="pf-body">
+            <div class="pf-tag">${CATS[item.cat][t]}</div>
+            <div class="pf-title">${item[t].t}</div>
+            <p class="pf-desc">${item[t].d}</p>
+          </div>
+        </div>`).join('');
+
+    // Instantiate a live, scaled-down preview of the actual generated site for every card
+    grid.querySelectorAll('[data-site-slot]').forEach(slot => {
+      const id = parseInt(slot.getAttribute('data-site-slot'), 10);
+      const html = SITE_HTML[id];
+      if (!html) return;
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('width', '1280');
+      iframe.setAttribute('height', '900');
+      iframe.srcdoc = html;
+      slot.appendChild(iframe);
+      const scaleFrame = () => {
+        const w = slot.clientWidth || 1;
+        const scale = w / 1280;
+        iframe.style.transform = `scale(${scale})`;
+        iframe.style.transformOrigin = 'top left';
+      };
+      requestAnimationFrame(scaleFrame);
+      window.addEventListener('resize', scaleFrame);
+    });
+  }
+
+  function applyLang(lang) {
+    const t = TRANSLATIONS[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+    });
+    document.getElementById('langToggle').textContent = lang === 'en' ? '中文' : 'EN';
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    currentLang = lang;
+    renderFilterBar();
+    renderGrid();
+  }
+
+  function toggleLang() { setLang(currentLang === 'en' ? 'zh' : 'en'); }
+  function setLang(lang) { applyLang(lang); }
+
+  // ── Contact modal (Formspree) ──
+  function openContactModal() {
+    const overlay = document.getElementById('contactModalOverlay');
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeContactModal() {
+    const overlay = document.getElementById('contactModalOverlay');
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+    document.body.style.overflow = '';
+    const status = document.getElementById('contactFormStatus');
+    if (status) { status.textContent = ''; status.className = 'min-h-[16px] text-center text-xs'; }
+  }
+  function handleContactBackdropClick(e) {
+    if (e.target === document.getElementById('contactModalOverlay')) closeContactModal();
+  }
+  async function handleContactSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById('contactFormStatus');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const t = TRANSLATIONS[currentLang];
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = t['contactModal.sending'];
+    status.textContent = '';
+    status.className = 'min-h-[16px] text-center text-xs';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.textContent = t['contactModal.success'];
+        status.className = 'min-h-[16px] text-center text-xs text-[#D4B896]';
+        form.reset();
+        setTimeout(closeContactModal, 2200);
+      } else {
+        throw new Error('Formspree submit failed');
+      }
+    } catch (err) {
+      status.textContent = t['contactModal.error'];
+      status.className = 'min-h-[16px] text-center text-xs text-red-400';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeContactModal();
+  });
+
+  renderFilterBar();
+  renderGrid();
+</script>
+
+</body>
+</html>
